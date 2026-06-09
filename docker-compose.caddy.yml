@@ -1,0 +1,50 @@
+# Caddy TLS overlay for production on Oracle Cloud (or any VPS).
+#
+# Usage — always stack all three files:
+#   docker compose -f docker-compose.yml \
+#                  -f docker-compose.prod.yml \
+#                  -f docker-compose.caddy.yml \
+#                  up -d
+#
+# Prerequisites in .env:
+#   DOMAIN=yourname.duckdns.org   (or any A-record pointing at this server)
+#   ES_PASSWORD=<strong-password>
+#
+# Requires Docker Compose >= 2.24 (ships with Docker Engine 25+).
+# The !reset tag clears the port bindings from the base file so Caddy is
+# the only ingress — direct access to :80, :8000, :9200 is closed.
+
+services:
+
+  caddy:
+    image: caddy:2-alpine
+    ports:
+      - "80:80"          # HTTP — Let's Encrypt ACME challenge + redirect to HTTPS
+      - "443:443"        # HTTPS
+      - "443:443/udp"    # HTTP/3 QUIC
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy-data:/data        # TLS certs (persisted across restarts)
+      - caddy-config:/config    # Caddy runtime config
+    environment:
+      - DOMAIN=${DOMAIN:?DOMAIN must be set in .env (e.g. yourname.duckdns.org)}
+    networks:
+      - search-net
+    restart: unless-stopped
+    depends_on:
+      - frontend
+
+  # Remove direct host-port bindings — Caddy is the only entry point.
+  # Internal Docker-network connectivity is unaffected.
+  frontend:
+    ports: !reset []
+
+  api:
+    ports: !reset []
+
+  elasticsearch:
+    ports: !reset []
+
+volumes:
+  caddy-data:
+  caddy-config:

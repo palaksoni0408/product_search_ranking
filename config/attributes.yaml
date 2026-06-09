@@ -1,0 +1,97 @@
+# Attribute gazetteer for query understanding
+# Format: attribute_key -> list of surface forms
+
+attributes:
+  connectivity:
+    surface_forms:
+      - wireless
+      - wired
+      - bluetooth
+      - wifi
+      - usb
+      - usb-c
+      - rf
+
+  use_case:
+    surface_forms:
+      - gaming
+      - office
+      - ergonomic
+      - professional
+      - studio
+      - travel
+      - outdoor
+      - sports
+
+  color:
+    surface_forms:
+      - black
+      - white
+      - silver
+      - red
+      - blue
+      - green
+      - pink
+      - yellow
+      - rgb
+
+  form_factor:
+    surface_forms:
+      - portable
+      - compact
+      - slim
+      - thin
+      - lightweight
+      - ultra-slim
+      - foldable
+      - convertible
+      - mechanical
+      - membrane
+      - tkl
+      - fullsize
+      - mini
+
+  resolution:
+    surface_forms:
+      - 4k
+      - 1080p
+      - 2k
+      - qhd
+      - fhd
+      - uhd
+      - hd
+
+  display_hz:
+    surface_forms:
+      - 144hz
+      - 165hz
+      - 240hz
+      - 60hz
+      - 120hz
+
+# Unit tokens: if a number is immediately followed by these, it is NOT a price
+unit_tokens:
+  - dpi
+  - hz
+  - gb
+  - tb
+  - mb
+  - mp
+  - ghz
+  - mhz
+  - inch
+  - inches
+  - mm
+  - cm
+  - kg
+  - g
+  - w
+  - mah
+  - ms
+
+# Price synonym normalization
+price_synonyms:
+  rs: ""
+  rs.: ""
+  inr: ""
+  "₹": ""

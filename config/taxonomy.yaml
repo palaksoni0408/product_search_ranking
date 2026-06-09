@@ -1,0 +1,107 @@
+# Category taxonomy derived from actual product catalog
+# Format: leaf_key -> list of surface-form synonyms (longest-match wins)
+# The category_path from CSV: "Root > Sub > Leaf"
+
+categories:
+  laptops:
+    path: "Electronics > Computers > Laptops"
+    surface_forms:
+      - "laptop"
+      - "laptops"
+      - "notebook"
+      - "notebooks"
+      - "ultrabook"
+      - "chromebook"
+      - "gaming laptop"
+      - "macbook"
+
+  mouse:
+    path: "Electronics > Computers > Accessories > Input Devices > Mice"
+    surface_forms:
+      - "mouse"
+      - "mice"
+      - "gaming mouse"
+      - "wireless mouse"
+      - "trackball"
+
+  keyboard:
+    path: "Electronics > Computers > Accessories > Input Devices > Keyboards"
+    surface_forms:
+      - "keyboard"
+      - "keyboards"
+      - "mechanical keyboard"
+      - "gaming keyboard"
+      - "wireless keyboard"
+      - "tkl keyboard"
+
+  headphones:
+    path: "Electronics > Audio > Headphones"
+    surface_forms:
+      - "headphones"
+      - "headphone"
+      - "earphones"
+      - "earbuds"
+      - "headset"
+      - "tws"
+      - "in-ear"
+      - "over-ear"
+
+  speakers:
+    path: "Electronics > Audio > Speakers"
+    surface_forms:
+      - "speaker"
+      - "speakers"
+      - "bluetooth speaker"
+      - "portable speaker"
+      - "soundbar"
+
+  smartphones:
+    path: "Electronics > Mobile Phones > Smartphones"
+    surface_forms:
+      - "smartphone"
+      - "smartphones"
+      - "phone"
+      - "mobile"
+      - "mobile phone"
+      - "iphone"
+      - "android phone"
+
+  monitors:
+    path: "Electronics > Computers > Monitors"
+    surface_forms:
+      - "monitor"
+      - "monitors"
+      - "display"
+      - "screen"
+      - "gaming monitor"
+      - "4k monitor"
+
+  smartwatches:
+    path: "Electronics > Wearable Technology > Smartwatches"
+    surface_forms:
+      - "smartwatch"
+      - "smartwatches"
+      - "smart watch"
+      - "watch"
+      - "fitness watch"
+      - "fitness tracker"
+
+  office_chairs:
+    path: "Furniture > Office Furniture > Office Chairs"
+    surface_forms:
+      - "office chair"
+      - "office chairs"
+      - "chair"
+      - "ergonomic chair"
+      - "gaming chair"
+      - "desk chair"
+
+  cameras:
+    path: "Electronics > Cameras > DSLR & Mirrorless"
+    surface_forms:
+      - "camera"
+      - "cameras"
+      - "dslr"
+      - "mirrorless"
+      - "dslr camera"
+      - "mirrorless camera"

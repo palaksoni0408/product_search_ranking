@@ -1,0 +1,54 @@
+# Brand gazetteer — case-insensitive match at query time
+# Derived from top brands in catalog
+brands:
+  - Sony
+  - Apple
+  - boAt
+  - Dell
+  - Samsung
+  - Razer
+  - JBL
+  - Corsair
+  - Bose
+  - Acer
+  - HP
+  - ASUS
+  - OnePlus
+  - Logitech
+  - Cellbell
+  - Sleep Company
+  - Green Soul
+  - Nikon
+  - Featherlite
+  - Anker Soundcore
+  - ViewSonic
+  - Fujifilm
+  - Savya Home
+  - RK Royal Kludge
+  - Keychron
+  - Marshall
+  - Canon
+  - Garmin
+  - Panasonic Lumix
+  - Motorola
+  - Xiaomi
+  - Realme
+  - Redgear
+  - MSI
+  - Lenovo
+  - LG
+  - SteelSeries
+  - HyperX
+  - Beats
+  - Sennheiser
+  - Audio-Technica
+  - Shure
+  - Jabra
+  - Skullcandy
+  - Plantronics
+  - Microsoft
+  - Alienware
+  - ROG
+  - Gigabyte
+  - Intel
+  - AMD

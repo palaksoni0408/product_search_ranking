@@ -1,0 +1,52 @@
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+.Python
+*.egg-info/
+dist/
+build/
+.eggs/
+*.egg
+.venv/
+venv/
+env/
+.env
+*.env
+
+# Data (large files, generated)
+data/catalog/
+data/queries/
+data/judgments/
+data/features/
+data/splits/
+feature_store/
+models/ltr/
+models/cross_encoder/
+reports/
+
+# Keep stubs
+!data/.gitkeep
+!feature_store/.gitkeep
+!models/.gitkeep
+!reports/.gitkeep
+
+# Test / coverage
+.pytest_cache/
+.coverage
+htmlcov/
+.mypy_cache/
+
+# IDE
+.idea/
+.vscode/
+*.swp
+*.swo
+
+# Docker
+*.log
+
+# OS
+.DS_Store
+Thumbs.db

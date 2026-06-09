@@ -1,0 +1,57 @@
+name: Deploy
+
+# Trigger: only after CI passes on main.
+on:
+  workflow_run:
+    workflows: [CI]
+    branches: [main]
+    types: [completed]
+
+jobs:
+  deploy:
+    name: Deploy to Oracle Cloud
+    runs-on: ubuntu-latest
+    # Only deploy when CI succeeded (not on failure or cancellation).
+    if: ${{ github.event.workflow_run.conclusion == 'success' }}
+
+    steps:
+      - name: Deploy via SSH
+        uses: appleboy/ssh-action@v1.0.3
+        with:
+          host: ${{ secrets.ORACLE_HOST }}
+          username: ubuntu
+          key: ${{ secrets.ORACLE_SSH_KEY }}
+          port: 22
+          # Hard timeout: if deploy hangs past 10 min, fail the job.
+          command_timeout: 10m
+          script: |
+            set -euo pipefail
+            cd /opt/product-search
+
+            echo "==> Pulling latest code..."
+            git pull origin main
+
+            echo "==> Rebuilding and restarting changed services..."
+            docker compose \
+              -f docker-compose.yml \
+              -f docker-compose.prod.yml \
+              -f docker-compose.caddy.yml \
+              up -d --build --remove-orphans
+
+            echo "==> Waiting for API readiness..."
+            for i in $(seq 1 20); do
+              if curl -sf http://localhost/health > /dev/null 2>&1; then
+                echo "API healthy after ${i} attempts."
+                exit 0
+              fi
+              sleep 6
+            done
+            echo "ERROR: API did not become healthy in time." >&2
+            docker compose logs --tail=50 api >&2
+            exit 1
+
+      - name: Notify on failure
+        if: failure()
+        run: |
+          echo "::error::Deployment failed. Check the SSH step output above."
+          echo "To diagnose: ssh ubuntu@${{ secrets.ORACLE_HOST }} 'cd /opt/product-search && docker compose logs --tail=100 api'"

@@ -1,0 +1,67 @@
+# Production overlay — merge with base:
+#   docker compose -f docker-compose.yml -f docker-compose.prod.yml up -d
+#
+# Prerequisites:
+#   1. Copy .env.example → .env and fill in ES_PASSWORD, CORS_ORIGINS, etc.
+#   2. Run bootstrap once to populate models/ and feature_store/:
+#        docker compose -f docker-compose.yml -f docker-compose.prod.yml run --rm bootstrap
+#   3. Bring up remaining services:
+#        docker compose -f docker-compose.yml -f docker-compose.prod.yml up -d elasticsearch api frontend
+
+volumes:
+  # Named volumes for ML artifacts — survive container restarts without a host bind-mount.
+  # Populate once via the bootstrap service or by copying files into the volume.
+  models-data:
+  feature-store-data:
+
+services:
+
+  elasticsearch:
+    environment:
+      - ES_JAVA_OPTS=-Xms2g -Xmx2g
+      - xpack.security.enabled=true
+      - ELASTIC_PASSWORD=${ES_PASSWORD:?ES_PASSWORD must be set in .env}
+    healthcheck:
+      # Auth-aware healthcheck — uses ELASTIC_PASSWORD from the environment
+      test:
+        - "CMD-SHELL"
+        - >
+          curl -sf -u elastic:${ES_PASSWORD}
+          http://localhost:9200/_cluster/health
+          | grep -q '"status":"green\|yellow"'
+    deploy:
+      resources:
+        limits:
+          memory: 3g
+    restart: unless-stopped
+
+  bootstrap:
+    volumes:
+      - models-data:/models
+      - feature-store-data:/feature_store
+    environment:
+      - ES_HOST=http://elasticsearch:9200
+      - ES_USERNAME=elastic
+      - ES_PASSWORD=${ES_PASSWORD:?ES_PASSWORD must be set in .env}
+    restart: "no"
+
+  api:
+    volumes:
+      - models-data:/models:ro
+      - feature-store-data:/feature_store:ro
+    environment:
+      - LOG_LEVEL=WARNING
+      - WORKERS=4
+      - ES_HOST=http://elasticsearch:9200
+      - ES_USERNAME=elastic
+      - ES_PASSWORD=${ES_PASSWORD:?ES_PASSWORD must be set in .env}
+      - CORS_ORIGINS=${CORS_ORIGINS:-}
+    deploy:
+      resources:
+        limits:
+          memory: 2g
+      replicas: 1
+    restart: unless-stopped
+
+  frontend:
+    restart: unless-stopped

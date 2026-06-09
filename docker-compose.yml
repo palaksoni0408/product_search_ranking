@@ -1,0 +1,95 @@
+networks:
+  search-net:
+    driver: bridge
+
+volumes:
+  es-data:
+
+services:
+
+  elasticsearch:
+    image: docker.elastic.co/elasticsearch/elasticsearch:8.13.4
+    environment:
+      - discovery.type=single-node
+      - ES_JAVA_OPTS=-Xms1g -Xmx1g
+      - xpack.security.enabled=false
+    ports:
+      - "9200:9200"
+    volumes:
+      - es-data:/usr/share/elasticsearch/data
+    networks:
+      - search-net
+    healthcheck:
+      test: ["CMD-SHELL", "curl -s http://localhost:9200/_cluster/health | grep -q '\"status\":\"green\\|yellow\"'"]
+      interval: 15s
+      timeout: 10s
+      retries: 10
+      start_period: 60s
+
+  bootstrap:
+    build:
+      context: .
+      dockerfile: docker/bootstrap.Dockerfile
+    depends_on:
+      elasticsearch:
+        condition: service_healthy
+    volumes:
+      - ./data:/data
+      - ./models:/models
+      - ./feature_store:/feature_store
+      - ./config:/config:ro
+    environment:
+      - ES_HOST=http://elasticsearch:9200
+      - CONFIG_PATH=/config/config.yaml
+      - CONFIG_DIR=/config
+      - DATA_DIR=/data
+      - FEATURE_STORE_DIR=/feature_store
+      - SKIP_EMBEDDINGS=${SKIP_EMBEDDINGS:-}
+    networks:
+      - search-net
+    restart: "no"
+
+  api:
+    build:
+      context: .
+      dockerfile: docker/api.Dockerfile
+    depends_on:
+      elasticsearch:
+        condition: service_healthy
+      bootstrap:
+        condition: service_completed_successfully
+    ports:
+      - "8000:8000"
+    volumes:
+      - ./models:/models:ro
+      - ./feature_store:/feature_store:ro
+      - ./config:/config:ro
+    environment:
+      - ES_HOST=http://elasticsearch:9200
+      - CONFIG_PATH=/config/config.yaml
+      - MODELS_DIR=/models
+      - FEATURE_STORE_DIR=/feature_store
+      - LOG_LEVEL=INFO
+      - ENABLE_RERANK=${ENABLE_RERANK:-true}
+      - WORKERS=2
+    networks:
+      - search-net
+    healthcheck:
+      test: ["CMD-SHELL", "python -c \"import urllib.request; urllib.request.urlopen('http://localhost:8000/health/ready')\""]
+      interval: 15s
+      timeout: 5s
+      retries: 5
+      start_period: 30s
+    restart: unless-stopped
+
+  frontend:
+    build:
+      context: frontend
+      dockerfile: Dockerfile
+    depends_on:
+      api:
+        condition: service_healthy
+    ports:
+      - "80:80"
+    networks:
+      - search-net

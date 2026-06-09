@@ -1,0 +1,17 @@
+# Cross-encoder re-ranker configuration (§11)
+base_model_id: "cross-encoder/ms-marco-MiniLM-L-6-v2"
+rerank_top_m: 20
+blend_alpha: 0.5          # 0.5*ltr + 0.5*neural
+max_seq_length: 256
+batch_size: 20
+quantize_int8: false       # set true on CPU-only deploys for ~1.5x speedup
+
+# Circuit breaker
+circuit_breaker:
+  error_threshold: 5       # consecutive failures to open
+  latency_threshold_ms: 500
+  cooldown_seconds: 30
+
+# Product text template
+product_text_template: "{title}. {brand}. {category}. {description_snippet}"
+description_snippet_chars: 256

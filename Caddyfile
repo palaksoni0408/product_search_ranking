@@ -1,0 +1,12 @@
+# Caddy reverse proxy with automatic HTTPS (Let's Encrypt).
+#
+# DOMAIN env var is set in .env, e.g.:
+#   DOMAIN=yourname.duckdns.org
+#
+# Caddy handles TLS cert issuance and renewal automatically.
+# All traffic is routed to the nginx frontend container, which already
+# handles static files, /api/ proxying, rate limiting, and security headers.
+
+{$DOMAIN} {
+    reverse_proxy frontend:80
+}

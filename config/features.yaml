@@ -1,0 +1,94 @@
+# Feature catalog — order is the contract; changing order bumps schema version
+# serving code reads this file; models record and check feature_schema_version
+feature_schema_version: 1
+
+features:
+  - name: bm25_score
+    type: float
+    group: lexical
+    default: .nan
+
+  - name: bm25_title
+    type: float
+    group: lexical
+    default: .nan
+
+  - name: title_exact_match
+    type: int
+    group: lexical
+    default: 0
+
+  - name: query_term_coverage
+    type: float
+    group: lexical
+    default: 0.0
+
+  - name: query_len
+    type: int
+    group: lexical
+    default: 0
+
+  - name: title_len
+    type: int
+    group: lexical
+    default: 0
+
+  - name: brand_match
+    type: int
+    group: lexical
+    default: 0
+
+  - name: category_match
+    type: int
+    group: lexical
+    default: 0
+
+  - name: semantic_sim
+    type: float
+    group: semantic
+    default: .nan
+
+  - name: semantic_sim_title
+    type: float
+    group: semantic
+    default: .nan
+
+  - name: rating
+    type: float
+    group: popularity
+    default: .nan
+
+  - name: num_ratings_log
+    type: float
+    group: popularity
+    default: 0.0
+
+  - name: orders_30d_log
+    type: float
+    group: popularity
+    default: 0.0
+
+  - name: bayesian_rating
+    type: float
+    group: popularity
+    default: .nan  # filled with global mean at serving time
+
+  - name: in_stock
+    type: int
+    group: business
+    default: 1
+
+  - name: price_norm
+    type: float
+    group: business
+    default: .nan
+
+  - name: price_fit
+    type: float
+    group: business
+    default: 1.0
+
+  - name: recency_days
+    type: float
+    group: business
+    default: .nan

@@ -1,0 +1,25 @@
+.git
+.venv
+venv
+__pycache__
+*.pyc
+*.pyo
+.pytest_cache
+.mypy_cache
+htmlcov
+.coverage
+*.log
+.env
+.env.*
+!.env.example
+
+# Large data/model artifacts (mounted as volumes at runtime)
+data/catalog/
+data/queries/
+data/judgments/
+data/features/
+feature_store/
+models/ltr/
+models/cross_encoder/
+
+frontend/node_modules

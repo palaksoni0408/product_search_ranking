@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Product Search</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <div class="header-inner">
+      <h1 class="logo">ProductSearch</h1>
+      <form id="search-form" autocomplete="off">
+        <input
+          id="query-input"
+          type="text"
+          placeholder="Search products... (e.g. wireless gaming mouse under 2000)"
+          spellcheck="false"
+        />
+        <button type="submit">Search</button>
+      </form>
+    </div>
+  </header>
+
+  <main>
+    <!-- Query understanding badges -->
+    <div id="qu-bar" class="qu-bar hidden"></div>
+
+    <!-- Degraded warning -->
+    <div id="degraded-banner" class="degraded-banner hidden"></div>
+
+    <!-- Status / latency bar -->
+    <div id="status-bar" class="status-bar hidden"></div>
+
+    <!-- Results -->
+    <div id="results-container"></div>
+
+    <!-- Pagination -->
+    <div id="pagination" class="pagination hidden">
+      <button id="prev-btn" disabled>&#8592; Prev</button>
+      <span id="page-info"></span>
+      <button id="next-btn">Next &#8594;</button>
+    </div>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>

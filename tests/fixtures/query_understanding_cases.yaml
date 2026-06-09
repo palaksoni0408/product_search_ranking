@@ -1,0 +1,141 @@
+# Golden regression cases for rule-based query understanding.
+# Run by test_query_understanding.py — CI fails if any case breaks.
+#
+# Format:
+#   input: raw query string
+#   expected:
+#     intent: product_search | navigational | informational | empty
+#     category: taxonomy key or null
+#     brand: canonical brand name or null
+#     price_max: float or null
+#     price_min: float or null
+#     has_attributes: list of attribute keys expected in output (may be subset)
+
+cases:
+
+  # ── Price patterns ─────────────────────────────────────────────────────────
+  - input: "wireless gaming mouse under 2000"
+    expected:
+      intent: product_search
+      category: mouse
+      brand: null
+      price_max: 2000.0
+      price_min: null
+      has_attributes: [connectivity, use_case]
+
+  - input: "mouse above 1500"
+    expected:
+      intent: product_search
+      category: mouse
+      brand: null
+      price_max: null
+      price_min: 1500.0
+
+  - input: "headphones between 3000 and 8000"
+    expected:
+      intent: product_search
+      category: headphones
+      price_min: 3000.0
+      price_max: 8000.0
+
+  - input: "keyboard under 5k"
+    expected:
+      intent: product_search
+      category: keyboard
+      price_max: 5000.0
+      price_min: null
+
+  - input: "laptop 50000-80000"
+    expected:
+      intent: product_search
+      category: laptops
+      price_min: 50000.0
+      price_max: 80000.0
+
+  # ── Unit guard (number is NOT a price) ────────────────────────────────────
+  - input: "2000 dpi gaming mouse"
+    expected:
+      intent: product_search
+      category: mouse
+      price_max: null
+      price_min: null
+      has_attributes: [use_case]
+
+  - input: "144hz gaming monitor"
+    expected:
+      intent: product_search
+      category: monitors
+      price_max: null
+      price_min: null
+
+  # ── Brand extraction ───────────────────────────────────────────────────────
+  - input: "Logitech wireless mouse"
+    expected:
+      intent: product_search
+      category: mouse
+      brand: Logitech
+      has_attributes: [connectivity]
+
+  - input: "logitech"
+    expected:
+      intent: navigational
+      brand: Logitech
+      category: null
+
+  - input: "Sony speaker"
+    expected:
+      intent: product_search
+      category: speakers
+      brand: Sony
+
+  - input: "razer gaming mouse under 5000"
+    expected:
+      intent: product_search
+      category: mouse
+      brand: Razer
+      price_max: 5000.0
+
+  # ── Category-only queries ──────────────────────────────────────────────────
+  - input: "mechanical keyboard"
+    expected:
+      intent: product_search
+      category: keyboard
+      brand: null
+      has_attributes: [form_factor]
+
+  - input: "gaming headphones"
+    expected:
+      intent: product_search
+      category: headphones
+      has_attributes: [use_case]
+
+  - input: "wireless keyboard under 8000"
+    expected:
+      intent: product_search
+      category: keyboard
+      price_max: 8000.0
+      has_attributes: [connectivity]
+
+  # ── Edge cases ─────────────────────────────────────────────────────────────
+  - input: ""
+    expected:
+      intent: empty
+      category: null
+      brand: null
+      price_max: null
+      price_min: null
+
+  - input: "   "
+    expected:
+      intent: empty
+
+  - input: "what is the best gaming mouse"
+    expected:
+      intent: informational
+      category: mouse
+
+  - input: "office chair ergonomic under 15000"
+    expected:
+      intent: product_search
+      category: office_chairs
+      price_max: 15000.0

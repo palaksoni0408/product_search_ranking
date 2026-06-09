@@ -1,0 +1,30 @@
+# Relevance label generation weights (§8.2)
+weights:
+  category: 0.30
+  price: 0.15
+  brand: 0.10
+  attributes: 0.20
+  semantic: 0.25
+
+# Graded label thresholds
+thresholds:
+  label_3: 0.80  # requires s_cat==1 and s_price==1 as well
+  label_2: 0.60
+  label_1: 0.40
+  # label_0: anything below 0.40
+
+# Target label distribution (used to validate/tune thresholds)
+target_distribution:
+  label_3: 0.10
+  label_2: 0.20
+  label_1: 0.30
+  label_0: 0.40
+
+# Candidates per query cap
+max_candidates_per_query: 100
+
+# Minimum positives to include a query in training
+min_positives_per_query: 1
+
+# Gold judgment correlation gate
+min_gold_spearman: 0.70

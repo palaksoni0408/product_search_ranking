@@ -1,0 +1,27 @@
+es:
+  host: "http://localhost:9200"
+  index: "products"
+
+paths:
+  models_dir: "models"
+  feature_store_dir: "feature_store"
+  data_dir: "data"
+
+models:
+  ltr:
+    version: "v1"
+  cross_encoder:
+    version: "v1"
+    base_model_id: "cross-encoder/ms-marco-MiniLM-L-6-v2"
+
+serving:
+  retrieve_k: 100
+  rerank_top_m: 20
+  blend_alpha: 0.5
+  enable_rerank: true
+  request_timeout_ms: 1000
+
+rate_limit_per_min: 60
+log_level: "INFO"
+feature_schema_version: 1
+seed: 42

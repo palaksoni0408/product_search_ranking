@@ -1,0 +1,21 @@
+# BM25 retrieval configuration
+field_boosts:
+  title: 3.0
+  brand: 2.0
+  category: 2.0
+  search_text: 1.5
+  description: 1.0
+
+retrieve_k: 100
+min_candidates: 10
+
+# Relaxation ladder: applied in order when results < min_candidates
+relaxation_steps:
+  - drop_attribute_boosts
+  - widen_price_20pct
+  - drop_category_filter
+  - title_only_fallback
+
+# Category/brand treated as should-boosts (not hard filters)
+category_boost: 3.0
+brand_boost: 2.0
